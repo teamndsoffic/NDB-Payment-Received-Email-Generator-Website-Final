@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDB Payment Receive Confirmation Email Generator</title>
+  <!-- Preload critical resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" as="script">
+  
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --primary: #CD2C58;
+      --primary-light: #E06B80;
+      --secondary: #FFC69D;
+      --card-bg: #FFE6D4;
+      --success: #4CAF50;
+      --warning: #FF5252;
+      --dark: #212121;
+      --light: #f8f9fa;
+      --card-border: #E06B80;
+    }
+    body {
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--primary-light));
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      /* Prevent layout shifts */
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 450px;
+      margin: 3rem auto 0 auto;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 6px 48px 0 rgba(43,57,144,0.13);
+      padding: 2rem 2.5rem;
+      border: 2px solid var(--card-border);
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    h1 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.6s ease 0.2s forwards;
+    }
+    label {
+      font-weight: 500;
+      color: var(--primary);
+      margin-top: 1rem;
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.6s ease 0.3s forwards;
+    }
+    .form-control,
+    .btn {
+      border-radius: 8px;
+      min-height: 42px;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .form-control {
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.6s ease 0.4s forwards;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.6s ease 0.5s forwards;
+    }
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(205, 44, 88, 0.3);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .preview-container {
+      margin-top: 1.4rem;
+      padding: 1rem;
+      background: var(--light);
+      border-radius: 10px;
+      border: 1.5px dashed var(--secondary, #FFC69D);
+      color: var(--dark);
+      font-family: 'Poppins', monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .preview-container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .copy-btn {
+      margin-top: 0.6rem;
+      background: var(--secondary);
+      color: var(--primary);
+      border: none;
+      font-weight: 500;
+      font-size: 15px;
+      border-radius: 6px;
+      padding: 0.5rem 1.2rem;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .copy-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .copy-btn:hover {
+      background: var(--primary-light);
+      color: var(--light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(224, 107, 128, 0.3);
+    }
+    .copy-btn:active {
+      transform: translateY(0);
+    }
+    .copy-btn.copied {
+      background: var(--success);
+      color: white;
+    }
+    .email-btn {
+      margin-top: 0.6rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-weight: 500;
+      font-size: 15px;
+      border-radius: 6px;
+      padding: 0.5rem 1.2rem;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      /* Animation properties */
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .email-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .email-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(224, 107, 128, 0.3);
+    }
+    .email-btn:active {
+      transform: translateY(0);
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-group .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    @keyframes bounce {
+      0%, 20%, 53%, 80%, 100% {
+        transform: translate3d(0,0,0);
+      }
+      40%, 43% {
+        transform: translate3d(0,-8px,0);
+      }
+      70% {
+        transform: translate3d(0,-4px,0);
+      }
+      90% {
+        transform: translate3d(0,-2px,0);
+      }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.1rem 0.7rem;
+        margin: 1.5rem auto;
+      }
+      h1 {
+        font-size: 1.15rem;
+      }
+      .btn-group .btn {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>NDB Payment Receive Confirmation Email Generator</h1>
+    <form id="paymentForm">
+      <div class="mb-3">
+        <label for="customerName" class="form-label">Customer Name</label>
+        <input type="text" class="form-control" id="customerName" maxlength="34" placeholder="Enter customer name" required>
+      </div>
+      <div class="mb-3">
+        <label for="amount" class="form-label">Amount (₹)</label>
+        <input type="number" class="form-control" id="amount" min="1" step="any" placeholder="Enter amount" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-3" id="generateBtn">
+        <span id="btnText">Generate Email</span>
+        <span id="btnLoader" class="loading" style="display: none;"></span>
+      </button>
+    </form>
+    <div id="resultArea" style="display: none;">
+      <div class="preview-container" id="emailPreview"></div>
+      <div class="btn-group">
+        <button class="copy-btn" id="copySubject">Copy Subject</button>
+        <button class="copy-btn" id="copyBody">Copy Body</button>
+        <button class="email-btn" id="openEmail">Open In Email App</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById("paymentForm");
+      const resultArea = document.getElementById("resultArea");
+      const emailPreview = document.getElementById("emailPreview");
+      const copySubjectBtn = document.getElementById("copySubject");
+      const copyBodyBtn = document.getElementById("copyBody");
+      const openEmailBtn = document.getElementById("openEmail");
+      const customerNameInput = document.getElementById("customerName");
+      const amountInput = document.getElementById("amount");
+      const generateBtn = document.getElementById("generateBtn");
+      const btnText = document.getElementById("btnText");
+      const btnLoader = document.getElementById("btnLoader");
+
+      // Store email content for reuse
+      let emailSubject = "";
+      let emailBody = "";
+
+      // Add input focus animations
+      [customerNameInput, amountInput].forEach(input => {
+        input.addEventListener('focus', function() {
+          this.style.transform = 'translateY(-2px)';
+          this.style.boxShadow = '0 4px 12px rgba(205, 44, 88, 0.2)';
+        });
+        
+        input.addEventListener('blur', function() {
+          this.style.transform = 'translateY(0)';
+          this.style.boxShadow = 'none';
+        });
+      });
+
+      // Date formatting helper
+      function pad2(n) { return n < 10 ? '0' + n : n }
+      
+      function getCurrentDate() {
+        // Format as DD/MM/YYYY
+        const now = new Date();
+        return pad2(now.getDate()) + '/' + pad2(now.getMonth() + 1) + '/' + now.getFullYear();
+      }
+
+      // Form submission handler
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = customerNameInput.value.trim();
+        const amount = amountInput.value.trim();
+        const currentDate = getCurrentDate();
+
+        if (!name || !amount) return;
+
+        // Show loading state
+        btnText.textContent = "Generating...";
+        btnLoader.style.display = "inline-block";
+        generateBtn.disabled = true;
+
+        // Simulate processing delay
+        setTimeout(() => {
+          emailSubject = `Payment ₹${amount} Received Successfully`;
+          emailBody = `Dear ${name},
+
+We're pleased to inform you that we've successfully received your payment of ₹${amount} on ${currentDate}.
+Thank you for choosing Nilam Direct Bank. Your trust means a lot to us.
+
+Best regards,
+Nilam Direct Bank Team
+📧 nilamdirectbank@gmail.com`;
+
+          const emailContent = `Subject: ${emailSubject}
+
+${emailBody}`;
+
+          emailPreview.textContent = emailContent;
+          
+          // Hide loading state
+          btnText.textContent = "Generate Email";
+          btnLoader.style.display = "none";
+          generateBtn.disabled = false;
+          
+          // Show result with animation
+          resultArea.style.display = "block";
+          
+          // Use requestAnimationFrame for smooth animation
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              emailPreview.classList.add('show');
+              copySubjectBtn.classList.add('show');
+              copyBodyBtn.classList.add('show');
+              openEmailBtn.classList.add('show');
+            });
+          });
+          
+          // Trigger confetti animation
+          triggerConfetti();
+          
+          // Add a subtle pulse animation to the container
+          form.style.animation = 'pulse 0.5s ease';
+          setTimeout(() => {
+            form.style.animation = '';
+          }, 500);
+        }, 800); // 800ms delay to simulate processing
+      });
+
+      // Copy subject button handler
+      copySubjectBtn.addEventListener("click", function () {
+        navigator.clipboard.writeText(emailSubject);
+        
+        // Visual feedback for copy action
+        copySubjectBtn.textContent = "Copied!";
+        copySubjectBtn.classList.add('copied');
+        
+        // Add bounce animation
+        copySubjectBtn.style.animation = 'bounce 0.6s ease';
+        
+        setTimeout(() => {
+          copySubjectBtn.textContent = "Copy Subject";
+          copySubjectBtn.classList.remove('copied');
+          copySubjectBtn.style.animation = '';
+        }, 1400);
+      });
+
+      // Copy body button handler
+      copyBodyBtn.addEventListener("click", function () {
+        navigator.clipboard.writeText(emailBody);
+        
+        // Visual feedback for copy action
+        copyBodyBtn.textContent = "Copied!";
+        copyBodyBtn.classList.add('copied');
+        
+        // Add bounce animation
+        copyBodyBtn.style.animation = 'bounce 0.6s ease';
+        
+        setTimeout(() => {
+          copyBodyBtn.textContent = "Copy Body";
+          copyBodyBtn.classList.remove('copied');
+          copyBodyBtn.style.animation = '';
+        }, 1400);
+      });
+
+      // Open in email app button handler
+      openEmailBtn.addEventListener("click", function () {
+        // Create mailto link
+        const mailtoLink = `mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        
+        // Open default email client
+        window.location.href = mailtoLink;
+        
+        // Visual feedback
+        const originalText = openEmailBtn.textContent;
+        openEmailBtn.textContent = "Opening...";
+        openEmailBtn.style.background = '#4CAF50';
+        
+        setTimeout(() => {
+          openEmailBtn.textContent = originalText;
+          openEmailBtn.style.background = '';
+        }, 2000);
+      });
+
+      // Enhanced confetti function
+      function triggerConfetti() {
+        const count = 200;
+        const defaults = {
+          origin: { y: 0.7 },
+          zIndex: 1000
+        };
+
+        function fire(particleRatio, opts) {
+          confetti(Object.assign({}, defaults, opts, {
+            particleCount: Math.floor(count * particleRatio)
+          }));
+        }
+
+        fire(0.25, {
+          spread: 26,
+          startVelocity: 55,
+        });
+        fire(0.2, {
+          spread: 60,
+        });
+        fire(0.35, {
+          spread: 100,
+          decay: 0.91,
+          scalar: 0.8
+        });
+        fire(0.1, {
+          spread: 120,
+          startVelocity: 25,
+          decay: 0.92,
+          scalar: 1.2
+        });
+        fire(0.1, {
+          spread: 120,
+          startVelocity: 45,
+        });
+      }
+    });
+  </script>
+</body>
+</html>
